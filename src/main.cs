@@ -39,37 +39,37 @@ public static class Program
             switch (args[0])
             {
                 case "add" when args.Length == 3:
-                {
-                    if (!DateOnly.TryParseExact(args[2], "yyyy-MM-dd", CultureInfo.InvariantCulture,
-                            DateTimeStyles.None, out var dueDate))
-                        throw new InputException("Дата должна существовать и иметь формат ГГГГ-ММ-ДД.");
+                    {
+                        if (!DateOnly.TryParseExact(args[2], "yyyy-MM-dd", CultureInfo.InvariantCulture,
+                                DateTimeStyles.None, out var dueDate))
+                            throw new InputException("Дата должна существовать и иметь формат ГГГГ-ММ-ДД.");
 
-                    var planner = new TaskPlanner(store.Load());
-                    var task = planner.Add(args[1], dueDate);
-                    store.Save(planner.Tasks);
-                    output.WriteLine($"Добавлена задача {task.Id}: {task.Title} (срок: {FormatDate(task.DueDate)}).");
-                    break;
-                }
+                        var planner = new TaskPlanner(store.Load());
+                        var task = planner.Add(args[1], dueDate);
+                        store.Save(planner.Tasks);
+                        output.WriteLine($"Добавлена задача {task.Id}: {task.Title} (срок: {FormatDate(task.DueDate)}).");
+                        break;
+                    }
                 case "list" when args.Length == 1:
-                {
-                    var planner = new TaskPlanner(store.Load());
-                    if (planner.Tasks.Count == 0)
-                        output.WriteLine("Задач пока нет.");
-                    foreach (var task in planner.OrderedTasks())
-                        output.WriteLine($"{task.Id} | [{(task.IsDone ? "x" : " ")}] | {FormatDate(task.DueDate)} | {task.Title}");
-                    break;
-                }
+                    {
+                        var planner = new TaskPlanner(store.Load());
+                        if (planner.Tasks.Count == 0)
+                            output.WriteLine("Задач пока нет.");
+                        foreach (var task in planner.OrderedTasks())
+                            output.WriteLine($"{task.Id} | [{(task.IsDone ? "x" : " ")}] | {FormatDate(task.DueDate)} | {task.Title}");
+                        break;
+                    }
                 case "done" when args.Length == 2:
-                {
-                    if (!int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out var id) || id <= 0)
-                        throw new InputException("Номер задачи должен быть положительным целым числом.");
+                    {
+                        if (!int.TryParse(args[1], NumberStyles.None, CultureInfo.InvariantCulture, out var id) || id <= 0)
+                            throw new InputException("Номер задачи должен быть положительным целым числом.");
 
-                    var planner = new TaskPlanner(store.Load());
-                    var task = planner.Complete(id);
-                    store.Save(planner.Tasks);
-                    output.WriteLine($"Задача {task.Id} выполнена: {task.Title}.");
-                    break;
-                }
+                        var planner = new TaskPlanner(store.Load());
+                        var task = planner.Complete(id);
+                        store.Save(planner.Tasks);
+                        output.WriteLine($"Задача {task.Id} выполнена: {task.Title}.");
+                        break;
+                    }
                 case "add" or "list" or "done" or "help" or "--help":
                     throw new InputException("Неверные аргументы команды. Используйте help для справки.");
                 default:
