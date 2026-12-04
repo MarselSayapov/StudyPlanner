@@ -66,7 +66,7 @@ public sealed class TaskPlanner
     {
         if (string.IsNullOrWhiteSpace(title))
             throw new InputException("Название задачи не должно быть пустым.");
-        if (title.Trim().Length > MaxTitleLength)
+        if (title.Trim().Length >= MaxTitleLength)
             throw new InputException($"Название задачи должно содержать не более {MaxTitleLength} символов.");
         if (title.Any(char.IsControl))
             throw new InputException("Название задачи не должно содержать управляющие символы.");
