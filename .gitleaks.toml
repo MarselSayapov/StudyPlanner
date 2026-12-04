@@ -1,0 +1,8 @@
+[extend]
+useDefault = true
+
+[[rules]]
+id = "studyplanner-demo-secret"
+description = "Synthetic StudyPlanner token used to demonstrate the CI scanner"
+regex = '''\bSTUDYPLANNER_DEMO_[A-Z0-9]{24}\b'''
+keywords = ["studyplanner_demo_"]
